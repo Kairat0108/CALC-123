@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA_QUANTUM_CALC_v5.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="night-mode">
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="app-wrapper">
+        <main class="calculator-container">
+            <header class="calc-header">
+                <div class="header-left">
+                    <span class="status-dot"></span>
+                    <span class="system-title">QUANTUM_UNIT_TERMINAL_v5.0</span>
+                </div>
+                <div class="header-controls">
+                    <div class="color-picker">
+                        <div class="color-dot cyan" onclick="changeColor('#00f2ff')"></div>
+                        <div class="color-dot green" onclick="changeColor('#00ff41')"></div>
+                        <div class="color-dot red" onclick="changeColor('#ff2e63')"></div>
+                        <div class="color-dot amber" onclick="changeColor('#ffb300')"></div>
+                    </div>
+                    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
+                </div>
+            </header>
+
+            <div class="display-section">
+                <div id="prev-operation" class="prev-op"></div>
+                <input type="text" id="main-display" placeholder="0" readonly>
+            </div>
+
+            <div class="full-keypad">
+                <div class="scientific-grid">
+                    <button class="key sci" onclick="insert('Math.sin(')">sin</button>
+                    <button class="key sci" onclick="insert('Math.cos(')">cos</button>
+                    <button class="key sci" onclick="insert('Math.tan(')">tan</button>
+                    <button class="key sci" onclick="insert('Math.log(')">ln</button>
+                    <button class="key sci" onclick="insert('Math.sqrt(')">√</button>
+                    <button class="key sci" onclick="insert('Math.pow(')">xʸ</button>
+                    <button class="key sci" onclick="insert('Math.PI')">π</button>
+                    <button class="key sci" onclick="insert('Math.E')">e</button>
+                    <button class="key sci" onclick="insert('(')">(</button>
+                    <button class="key sci" onclick="insert(')')">)</button>
+                </div>
+
+                <div class="main-grid">
+                    <button class="key action" onclick="clearAll()">AC</button>
+                    <button class="key action" onclick="deleteChar()">DEL</button>
+                    <button class="key operator" onclick="insert('/')">÷</button>
+                    <button class="key operator" onclick="insert('*')">×</button>
+
+                    <button class="key" onclick="insert('7')">7</button>
+                    <button class="key" onclick="insert('8')">8</button>
+                    <button class="key" onclick="insert('9')">9</button>
+                    <button class="key operator" onclick="insert('-')">−</button>
+
+                    <button class="key" onclick="insert('4')">4</button>
+                    <button class="key" onclick="insert('5')">5</button>
+                    <button class="key" onclick="insert('6')">6</button>
+                    <button class="key operator" onclick="insert('+')">+</button>
+
+                    <button class="key" onclick="insert('1')">1</button>
+                    <button class="key" onclick="insert('2')">2</button>
+                    <button class="key" onclick="insert('3')">3</button>
+                    <button class="key equal" onclick="compute()">=</button>
+
+                    <button class="key double" onclick="insert('0')">0</button>
+                    <button class="key" onclick="insert('.')">.</button>
+                </div>
+            </div>
+        </main>
+
+        <aside class="history-sidebar">
+            <header class="sidebar-header">История</header>
+            <div id="history-list" class="history-content">
+                <div class="empty-msg">ИСТОРИЯ ПУСТАЯ...</div>
+            </div>
+            <button class="clear-history" onclick="clearHistory()">ОЧИСТИТЬ_ИСТОРИЮ</button>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
